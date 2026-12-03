@@ -1,3 +1,4 @@
+
 cmake_minimum_required(VERSION 3.21)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -18,12 +19,13 @@ add_subdirectory(nodes)
 
 if (WIN32)
 # 	# add_subdirectory(fast-format)
-	add_subdirectory(draw-divide)
-# 	add_subdirectory(jump-key)
+# 	# add_subdirectory(jump-key)
 
 	add_subdirectory(max-window)
 	add_subdirectory(ingame-screenshot)
 endif()
+
+add_subdirectory(draw-divide)
 
 add_subdirectory(run-info)
 

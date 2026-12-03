@@ -9,9 +9,7 @@
 
 using namespace geode::prelude;
 
-// ======================================
 // REFRESH RATE
-// ======================================
 
 double get_refresh_rate() {
 #ifdef _WIN32
@@ -42,18 +40,14 @@ double get_refresh_rate() {
 #endif
 }
 
-// ======================================
 // MOD SETTINGS
-// ======================================
 
 double g_delta_count = 0.0;
 bool g_enabled = true;
 bool g_force_target_fps = false;
 int g_force_fps = 60;
 
-// ======================================
 // FPS CONTROLLER
-// ======================================
 
 class $modify(CCDirector) {
     void drawScene() {
@@ -89,17 +83,11 @@ class $modify(CCDirector) {
     }
 };
 
-// ======================================
 // IN-GAME GEAR BUTTON
-// ======================================
 
 class $modify(DrawDividePlayLayer, PlayLayer) {
-    bool init(
-        GJGameLevel* level,
-        bool useReplay,
-        bool dontCreateObjects
-    ) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) {
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) {
             return false;
         }
 
@@ -112,12 +100,6 @@ class $modify(DrawDividePlayLayer, PlayLayer) {
         auto gear = CCSprite::createWithSpriteFrameName(
             "GJ_optionsBtn_001.png"
         );
-
-        if (!gear) {
-            gear = CCSprite::createWithSpriteFrameName(
-                "GJ_optionsBtn_001.png"
-            );
-        }
 
         if (gear) {
             gear->setScale(0.75f);
@@ -145,9 +127,7 @@ class $modify(DrawDividePlayLayer, PlayLayer) {
     }
 };
 
-// ======================================
 // LOAD SETTINGS
-// ======================================
 
 $on_mod(Loaded) {
     listenForSettingChanges<bool>("enabled", [](bool value) {

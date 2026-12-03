@@ -1,0 +1,42 @@
+
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "*",
+        "android": "*"
+    },
+    "version": "1.2.3",
+    "id": "mat.draw-divide",
+    "name": "Draw Divide",
+    "developers": ["zmx", "mat", "ronronbaboi8"],
+    "description": "Native refresh-rate rendering with a draggable floating toggle button.",
+    "links": {
+        "source": "https://github.com/ronronbaboi8/geode-mods"
+    },
+    "tags": [
+        "performance",
+        "universal",
+        "offline"
+    ],
+    "settings": {
+        "enabled": {
+            "name": "Enabled",
+            "type": "bool",
+            "default": true,
+            "description": "Enable Draw Divide"
+        },
+        "override-visual-fps": {
+            "name": "Override Visual FPS",
+            "type": "bool",
+            "default": false,
+            "description": "Override target visual FPS"
+        },
+        "visual-fps": {
+            "name": "Visual FPS",
+            "type": "int",
+            "default": 60,
+            "min": 1,
+            "enable-if": "override-visual-fps"
+        }
+    }
+}

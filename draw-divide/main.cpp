@@ -45,7 +45,7 @@ double get_refresh_rate() {
 double g_delta_count = 0.0;
 bool g_enabled = true;
 bool g_force_target_fps = false;
-int g_force_fps = 60;
+int64_t g_force_fps = 60;
 
 // FPS CONTROLLER
 
@@ -140,7 +140,7 @@ $on_mod(Loaded) {
         g_delta_count = 0.0;
     });
 
-    listenForSettingChanges<int>("visual-fps", [](int value) {
+    listenForSettingChanges<int64_t>("visual-fps", [](int64_t value) {
         g_force_fps = value;
         g_delta_count = 0.0;
     });
@@ -151,5 +151,5 @@ $on_mod(Loaded) {
         Mod::get()->getSettingValue<bool>("override-visual-fps");
 
     g_force_fps =
-        Mod::get()->getSettingValue<int>("visual-fps");
+        Mod::get()->getSettingValue<int64_t>("visual-fps");
 }

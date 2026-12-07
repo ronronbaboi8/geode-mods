@@ -5,10 +5,13 @@
         "win": "*",
         "android": "*"
     },
-    "version": "1.2.2",
+    "version": "1.2.3",
     "id": "mat.draw-divide",
     "name": "Draw divide",
-    "developers": ["zmx", "mat"],
+    "developers": [
+        "zmx",
+        "mat"
+    ],
     "description": "Makes the game render at native refresh rate, helping performance.",
     "links": {
         "source": "https://github.com/matcool/geode-mods"
@@ -29,14 +32,25 @@
             "name": "Override Visual FPS",
             "type": "bool",
             "default": false,
-            "description": "Override the target visual FPS, instead of targeting monitor refresh rate"
+            "description": "Override the target visual FPS"
         },
         "visual-fps": {
             "name": "Visual FPS",
             "type": "int",
             "default": 60,
             "min": 1,
-            "enable-if": "override-visual-fps"
+            "max": 1000,
+            "enable-if": "override-visual-fps",
+            "control": {
+                "arrows": true,
+                "arrow-step": 1,
+                "big-arrows": true,
+                "big-arrow-step": 10,
+                "slider": true,
+                "slider-step": 1,
+                "input": true
+            },
+            "description": "Set your custom FPS target from 1 to 1000."
         }
     }
 }
